@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Status badges & tags" subtitle="Case states + category tags" viewport="700x150" -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:var(--white);padding:24px;color:var(--fg1)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid}
+  .dot{width:7px;height:7px;border-radius:50%}
+  .neu{background:var(--accent-soft);color:#1D4ED8;border-color:#BFDBFE}
+  .bearb{background:var(--warning-soft);color:#B45309;border-color:#FDE68A}
+  .zu{background:var(--success-soft);color:#047857;border-color:#A7F3D0}
+  .over{background:var(--danger-soft);color:#BE123C;border-color:#FECDD3}
+  .tag{background:var(--slate-100);color:var(--fg2);border-color:var(--border);font-weight:500}
+  svg{width:14px;height:14px}
+</style></head>
+<body>
+  <div class="row">
+    <span class="badge neu"><span class="dot" style="background:#3B82F6"></span>Neu</span>
+    <span class="badge bearb"><span class="dot" style="background:#F59E0B"></span>In Bearbeitung</span>
+    <span class="badge zu"><span class="dot" style="background:#10B981"></span>Geschlossen</span>
+    <span class="badge over"><span class="dot" style="background:#E11D48"></span>Überfällig</span>
+  </div>
+  <div class="row">
+    <span class="badge zu"><i data-lucide="check-circle-2"></i>Erfolgreich übermittelt</span>
+    <span class="badge tag">Diebstahl</span>
+    <span class="badge tag">Mobbing</span>
+    <span class="badge tag">Sicherheit</span>
+  </div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>lucide.createIcons();</script>
+</body></html>

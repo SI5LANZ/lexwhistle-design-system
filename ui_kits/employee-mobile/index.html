@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit — Employee Mobile" name="Employee mobile — reporting flow" subtitle="Anonymous QR report → Fall-ID → chat (interactive)" viewport="900x720" -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexWhistle — Mitarbeiter-Meldung (Mobile)</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html, body { margin: 0; background: #0F172A; min-height: 100vh; font-family: var(--font-sans); }
+  .stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+    background: radial-gradient(120% 80% at 50% 0%, #1E293B 0%, #0F172A 55%, #020617 100%); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div id="root" class="stage"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<script type="text/babel" src="Chrome.jsx"></script>
+<script type="text/babel" src="Screens.jsx"></script>
+<script type="text/babel" src="AnonChat.jsx"></script>
+<script type="text/babel">
+function App() {
+  const [step, setStep] = React.useState("form"); // form | submitting | done | chat
+  const [form, setForm] = React.useState({ category: "", message: "" });
+  const [caseId, setCaseId] = React.useState("");
+  const [messages, setMessages] = React.useState([]);
+  const set = (patch) => setForm((f) => ({ ...f, ...patch }));
+
+  const submit = () => {
+    setStep("submitting");
+    const id = "LW-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-2025";
+    setCaseId(id);
+    setTimeout(() => {
+      setMessages([{ from: "them", text: "Vielen Dank für Ihre Meldung. Können Sie uns sagen, in welcher Halle der Vorfall war?", time: "09:42" }]);
+      setStep("done");
+    }, 1700);
+  };
+
+  const sendMsg = (text) => {
+    setMessages((m) => [...m, { from: "me", text, time: "09:43" }]);
+    setTimeout(() => setMessages((m) => [...m, { from: "them", text: "Verstanden, wir prüfen das umgehend. Vielen Dank.", time: "09:44" }]), 1400);
+  };
+
+  return (
+    <PhoneFrame>
+      {step !== "chat" && step !== "done" && <BrandHeader />}
+      {step === "form" && <ReportForm state={form} set={set} onSubmit={submit} />}
+      {step === "submitting" && <Submitting />}
+      {step === "done" && <Confirmation caseId={caseId} onTrack={() => setStep("chat")} />}
+      {step === "chat" && <AnonChat caseId={caseId} messages={messages} onSend={sendMsg} />}
+    </PhoneFrame>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

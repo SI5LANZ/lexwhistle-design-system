@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Brand" name="Logo lockups" subtitle="Wordmark on light/dark + standalone mark" viewport="700x260" -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:var(--white);padding:0;color:var(--fg1)}
+  .grid{display:grid;grid-template-columns:1fr 1fr}
+  .cell{padding:28px 26px;display:flex;align-items:center;justify-content:center}
+  .light{background:#fff;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .dark{background:var(--navy-900);border-bottom:1px solid var(--border)}
+  .light2{background:var(--slate-50);border-right:1px solid var(--border)}
+  .dark2{background:var(--navy-950)}
+  img{height:42px}
+  .mark{height:54px}
+</style></head>
+<body>
+  <div class="grid">
+    <div class="cell light"><img src="../assets/logo-wordmark-light.svg" alt="LexWhistle"></div>
+    <div class="cell dark"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"></div>
+    <div class="cell light2"><img class="mark" src="../assets/logo-mark.svg" alt="mark"></div>
+    <div class="cell dark2"><img class="mark" src="../assets/logo-mark.svg" alt="mark"></div>
+  </div>
+</body></html>

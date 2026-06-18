@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit — Manager Dashboard" name="Manager dashboard — cases + chat" subtitle="Desktop case list + anonymous chat (interactive)" viewport="1280x720" -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexWhistle — Fall-Dashboard</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #F8FAFC; font-family: var(--font-sans); }
+  #root { height: 100vh; display: flex; overflow: hidden; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<script type="text/babel" src="Shell.jsx"></script>
+<script type="text/babel" src="CaseList.jsx"></script>
+<script type="text/babel" src="CaseDetail.jsx"></script>
+<script type="text/babel">
+const SEED = [
+  { id: "LW-7Q4F-2025", category: "Sicherheitsverstoß", title: "Blockierte Fluchtwege in Halle 2", status: "neu", time: "12 Min.", received: "Heute, 09:30", location: "Werk Nord", unread: 1,
+    body: "In Halle 2 sind seit über einer Woche mehrere Fluchtwege mit Paletten zugestellt. Im Brandfall käme niemand schnell raus. Die Schichtleitung wurde informiert, es ändert sich nichts.",
+    messages: [{ from: "them", text: "Ich möchte ungern auffallen, daher schreibe ich anonym.", time: "09:31" }] },
+  { id: "LW-3X9A-2025", category: "Mobbing / Belästigung", title: "Wiederholte Anfeindungen im Team", status: "bearb", time: "2 Std.", received: "Heute, 07:45", location: "Verwaltung", unread: 0,
+    body: "Ein Kollege wird seit Monaten systematisch ausgegrenzt und vor anderen bloßgestellt. Mehrere haben es bemerkt, aber niemand traut sich etwas zu sagen.",
+    messages: [{ from: "them", text: "Es betrifft die Abteilung Einkauf.", time: "07:46" }, { from: "me", text: "Vielen Dank für Ihren Hinweis. Können Sie sagen, seit wann das ungefähr geht?", time: "08:10" }, { from: "them", text: "Seit etwa März dieses Jahres.", time: "08:22" }] },
+  { id: "LW-K2M7-2025", category: "Diebstahl / Betrug", title: "Fehlende Ware im Wareneingang", status: "over", time: "3 Tage", received: "28.05., 14:02", location: "Logistik", unread: 2,
+    body: "Beim Wareneingang verschwinden regelmäßig Artikel, bevor sie verbucht werden. Die Mengen stimmen mit den Lieferscheinen nicht überein.",
+    messages: [{ from: "them", text: "Es passiert meist in der Spätschicht.", time: "14:03" }] },
+  { id: "LW-9F1C-2025", category: "Datenschutz", title: "Kundendaten auf privatem Laptop", status: "zu", time: "1 Woche", received: "24.05., 11:20", location: "Vertrieb", unread: 0,
+    body: "Ein Mitarbeiter speichert Kundendaten unverschlüsselt auf seinem privaten Laptop und nimmt diese mit nach Hause.",
+    messages: [{ from: "me", text: "Der Fall wurde geprüft und mit der IT-Abteilung gelöst. Vielen Dank für den wichtigen Hinweis.", time: "16:40" }] },
+];
+
+function App() {
+  const [active, setActive] = React.useState("inbox");
+  const [cases, setCases] = React.useState(SEED);
+  const [sel, setSel] = React.useState(SEED[0].id);
+  const current = cases.find((c) => c.id === sel);
+
+  const sendMsg = (id, text) => {
+    setCases((cs) => cs.map((c) => c.id === id ? { ...c, messages: [...c.messages, { from: "me", text, time: "jetzt" }], status: c.status === "neu" ? "bearb" : c.status } : c));
+    setTimeout(() => setCases((cs) => cs.map((c) => c.id === id ? { ...c, messages: [...c.messages, { from: "them", text: "Danke für die Rückmeldung.", time: "jetzt" }] } : c)), 1500);
+  };
+  const advance = (id) => setCases((cs) => cs.map((c) => c.id === id ? { ...c, status: c.status === "neu" ? "bearb" : "zu" } : c));
+
+  return (
+    <React.Fragment>
+      <Sidebar active={active} setActive={setActive} />
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+        <TopBar title="Posteingang" count={cases.filter((c) => c.status !== "zu").length} />
+        <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
+          <CaseList cases={cases} activeId={sel} onSelect={setSel} />
+          <CaseDetail c={current} onSend={sendMsg} onAdvance={advance} />
+        </div>
+      </div>
+    </React.Fragment>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Slides" name="Produktpräsentation (Pitch Deck)" subtitle="9-slide product deck with real mockups" viewport="1280x720" -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexWhistle — Produktpräsentation</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { margin: 0; background: #22325A; }
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  .s { box-sizing: border-box; font-family: var(--font-sans); color: #0F172A;
+       overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .s.dark  { background: linear-gradient(160deg,#3A568F 0%,#2A3E69 56%,#26375F 100%); color: #fff; }
+  .s.light { background: #F8FAFC; }
+  .content { position: absolute; inset: 0; padding: 110px 130px; display: flex; flex-direction: column; }
+
+  /* blurred blue spotlight motif */
+  .spot { position: absolute; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(96,165,250,.46) 0%, rgba(96,165,250,0) 64%);
+    filter: blur(30px); }
+  .spot.tr { width: 1500px; height: 1100px; top: -440px; right: -360px; }
+  .spot.c  { width: 1700px; height: 1200px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .spot.bl { width: 1300px; height: 1000px; bottom: -420px; left: -300px; }
+  .spot.soft { background: radial-gradient(circle, rgba(96,165,250,.24) 0%, rgba(96,165,250,0) 64%); }
+
+  .eyebrow { font-size: 22px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #3B82F6; display: inline-flex; align-items: center; gap: 12px; }
+  .eyebrow .pip { width: 9px; height: 9px; border-radius: 50%; background: #10B981; }
+  .dark .eyebrow { color: #60A5FA; }
+
+  h1.t { font-size: 100px; line-height: 1.02; font-weight: 700; letter-spacing: -.035em; margin: 30px 0 0; text-wrap: balance; }
+  h2.t { font-size: 68px; line-height: 1.06; font-weight: 700; letter-spacing: -.03em; margin: 22px 0 0; text-wrap: balance; }
+  .lead { font-size: 30px; line-height: 1.5; font-weight: 400; color: #64748B; margin: 30px 0 0; max-width: 920px; text-wrap: pretty; }
+  .dark .lead { color: #94A3B8; }
+
+  .chrome { position: absolute; left: 130px; right: 130px; bottom: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .chrome img { height: 30px; opacity: .9; }
+  .pageno { font-family: var(--font-mono); font-size: 18px; color: #94A3B8; letter-spacing: .04em; }
+  .dark .pageno { color: #475569; }
+
+  .spacer { flex: 1; }
+
+  /* stat cards */
+  .statrow { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 64px; }
+  .statcard { background: #fff; border: 1px solid #E2E8F0; border-radius: 22px; padding: 44px 42px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .statcard .num { font-size: 72px; font-weight: 700; letter-spacing: -.03em; color: #0F172A; line-height: 1; }
+  .statcard .num.rose { color: #E11D48; }
+  .statcard .lbl { font-size: 24px; color: #64748B; margin-top: 18px; }
+
+  /* step cards */
+  .steprow { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 72px; }
+  .stepcard { position: relative; background: #fff; border: 1px solid #E2E8F0; border-radius: 24px; padding: 46px 42px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .stepicon { width: 84px; height: 84px; border-radius: 20px; background: #EFF6FF; display: flex; align-items: center; justify-content: center; margin-bottom: 34px; }
+  .stepicon svg { width: 40px; height: 40px; }
+  .stepn { position: absolute; top: 46px; right: 46px; font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: #CBD5E1; }
+  .stepcard h3 { font-size: 32px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 14px; color: #0F172A; }
+  .stepcard p { font-size: 23px; line-height: 1.5; color: #64748B; margin: 0; }
+
+  /* split (text + visual) */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; height: 100%; }
+  .bullets { list-style: none; padding: 0; margin: 44px 0 0; display: flex; flex-direction: column; gap: 26px; }
+  .bullets li { display: flex; align-items: center; gap: 18px; font-size: 27px; color: #CBD5E1; }
+  .bullets li svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .light .bullets li { color: #334155; }
+
+  /* phones */
+  .phones { position: relative; display: flex; justify-content: center; align-items: center; gap: 30px; }
+  .phones img { height: 760px; border-radius: 14px; filter: drop-shadow(0 40px 80px rgba(0,0,0,.5)); }
+  .phones img.back { height: 700px; opacity: .96; }
+
+  /* browser frame */
+  .browser { background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(15,23,42,.35); width: 100%; }
+  .browser .bar { display: flex; align-items: center; gap: 10px; padding: 16px 22px; background: #F1F5F9; border-bottom: 1px solid #E2E8F0; }
+  .browser .bar i { width: 14px; height: 14px; border-radius: 50%; background: #CBD5E1; display: inline-block; }
+  .browser .bar .url { margin-left: 18px; font-family: var(--font-mono); font-size: 18px; color: #64748B; }
+  .browser img { display: block; width: 100%; }
+
+  /* feature grid */
+  .featgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 64px; }
+  .feat { background: #fff; border: 1px solid #E2E8F0; border-radius: 22px; padding: 38px 36px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .feat .fi { width: 64px; height: 64px; border-radius: 16px; background: #0F172A; display: flex; align-items: center; justify-content: center; margin-bottom: 26px; }
+  .feat .fi svg { width: 30px; height: 30px; color: #fff; }
+  .feat h4 { font-size: 27px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px; color: #0F172A; }
+  .feat p { font-size: 21px; line-height: 1.45; color: #64748B; margin: 0; }
+
+  /* pricing */
+  .pricerow { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 56px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; background: #fff; border: 1px solid #E2E8F0; border-radius: 24px; padding: 44px 40px; }
+  .plan.feat { background: #2A3E69; border-color: #43608F; box-shadow: 0 30px 60px -20px rgba(34,50,90,.5); position: relative; }
+  .plan .pn { font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #3B82F6; }
+  .plan.feat .pn { color: #60A5FA; }
+  .plan .pp { font-size: 64px; font-weight: 700; letter-spacing: -.03em; color: #0F172A; margin: 18px 0 6px; }
+  .plan.feat .pp { color: #fff; }
+  .plan .pper { font-size: 24px; font-weight: 500; color: #94A3B8; }
+  .plan .pd { font-size: 22px; color: #64748B; margin: 0 0 30px; }
+  .plan.feat .pd { color: #94A3B8; }
+  .plan ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 17px; flex: 1; }
+  .plan li { display: flex; align-items: flex-start; gap: 13px; font-size: 22px; color: #334155; line-height: 1.35; }
+  .plan.feat li { color: #E2E8F0; }
+  .plan li svg { width: 26px; height: 26px; flex-shrink: 0; color: #10B981; margin-top: 1px; }
+  .popbadge { position: absolute; top: 36px; right: 36px; font-size: 19px; font-weight: 700; color: #0F172A; background: #10B981; padding: 7px 16px; border-radius: 999px; }
+
+  .pillrow { display: flex; gap: 18px; margin-top: 50px; flex-wrap: wrap; }
+  .pill { font-size: 24px; font-weight: 500; color: #CBD5E1; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); padding: 14px 26px; border-radius: 999px; }
+
+  .contactline { display: flex; gap: 40px; margin-top: 54px; flex-wrap: wrap; }
+  .contactline span { display: flex; align-items: center; gap: 14px; font-size: 27px; color: #CBD5E1; }
+  .contactline svg { width: 30px; height: 30px; color: #60A5FA; }
+
+  /* live mini-poster (slide 05) — rendered, not screenshotted, so the QR stays crisp */
+  .posterMini { width: 470px; box-sizing: border-box; position: relative; overflow: hidden; transform: rotate(-2.2deg);
+    background: linear-gradient(160deg,#3A568F 0%,#2A3E69 60%,#26375F 100%); border-radius: 28px; padding: 46px 42px;
+    box-shadow: 0 60px 100px -34px rgba(20,30,54,.6), 0 0 0 1px rgba(255,255,255,.06); }
+  .posterMini .pspot { position: absolute; width: 540px; height: 440px; top: -170px; right: -190px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(96,165,250,.52) 0%, rgba(96,165,250,0) 64%); filter: blur(24px); pointer-events: none; }
+  .posterMini .pcust { display: flex; align-items: center; gap: 12px; position: relative; }
+  .posterMini .pmark { width: 40px; height: 40px; border-radius: 11px; background: #fff; color: #0F172A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; }
+  .posterMini .pname { font-size: 20px; font-weight: 600; color: #fff; }
+  .posterMini .ptag { position: relative; font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #60A5FA; margin-top: 34px; display: block; }
+  .posterMini h4 { position: relative; font-size: 44px; font-weight: 700; letter-spacing: -.025em; color: #fff; margin: 12px 0 0; line-height: 1.04; }
+  .posterMini .psub { position: relative; font-size: 19px; line-height: 1.5; color: #94A3B8; margin: 16px 0 0; }
+  .posterMini .pqr { position: relative; background: #fff; border-radius: 20px; padding: 24px; margin-top: 32px; display: flex; align-items: center; gap: 24px; }
+  .posterMini .pqr img { width: 152px; height: 152px; display: block; border-radius: 6px; }
+  .posterMini .pstep { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #3B82F6; }
+  .posterMini .pqr h5 { font-size: 25px; font-weight: 700; letter-spacing: -.01em; color: #0F172A; margin: 9px 0 0; line-height: 1.1; }
+  .posterMini .pfoot { position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12); }
+  .posterMini .pfoot img { height: 26px; }
+  .posterMini .pfoot .plaw { font-family: var(--font-mono); font-size: 15px; color: #60708F; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 · Title -->
+  <section class="s dark" data-label="Titel">
+    <div class="spot tr"></div>
+    <div class="content">
+      <div class="spacer"></div>
+      <span class="eyebrow"><span class="pip"></span>Hinweisgeberschutz-Plattform · Made in Germany</span>
+      <h1 class="t">In 5 Minuten zu<br>100 % rechtssicher.</h1>
+      <p class="lead">Der anonyme Meldekanal für Ihr Unternehmen — ohne App, ohne IT-Projekt, ohne juristisches Risiko. Gesetzliche Pflicht für alle Unternehmen ab 50 Mitarbeitern.</p>
+      <div class="spacer"></div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">01 / 12</span></div>
+  </section>
+
+  <!-- 2 · Das Gesetz / Problem -->
+  <section class="s light" data-label="Das Gesetz">
+    <div class="content">
+      <span class="eyebrow">Die gesetzliche Pflicht</span>
+      <h2 class="t">Kein Meldekanal?<br>Bis zu <span style="color:#E11D48">20.000 € Bußgeld.</span></h2>
+      <p class="lead">Seit Ende 2023 verpflichtet das Hinweisgeberschutzgesetz alle Unternehmen ab 50 Mitarbeitern, einen internen, anonymen Meldekanal bereitzustellen.</p>
+      <div class="statrow">
+        <div class="statcard"><div class="num rose">20.000 €</div><div class="lbl">Bußgeld bei Verstoß</div></div>
+        <div class="statcard"><div class="num">50+</div><div class="lbl">Mitarbeiter = gesetzliche Pflicht</div></div>
+        <div class="statcard"><div class="num">2023</div><div class="lbl">In Kraft — Handlungsbedarf jetzt</div></div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-light.svg" alt="LexWhistle"><span class="pageno">02 / 12</span></div>
+  </section>
+
+  <!-- 3 · Die Lösung -->
+  <section class="s dark" data-label="Die Lösung">
+    <div class="spot c soft"></div>
+    <div class="content">
+      <div class="spacer"></div>
+      <span class="eyebrow">Die Lösung</span>
+      <h2 class="t" style="font-size:84px">Ein anonymer Kanal.<br>Volle Rechtssicherheit.</h2>
+      <p class="lead">LexWhistle bündelt Meldung, Aufklärung und Dokumentation in einem System — so einfach, dass es ein 60-jähriger Handwerksmeister ohne Erklärung bedient.</p>
+      <div class="pillrow">
+        <span class="pill">Diskretion</span>
+        <span class="pill">Sicherheit</span>
+        <span class="pill">Anwaltliche Seriosität</span>
+      </div>
+      <div class="spacer"></div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">03 / 12</span></div>
+  </section>
+
+  <!-- 4 · So funktioniert's -->
+  <section class="s light" data-label="So funktioniert's">
+    <div class="content">
+      <span class="eyebrow">So funktioniert's</span>
+      <h2 class="t">Drei Schritte. Null Aufwand.</h2>
+      <div class="steprow">
+        <div class="stepcard">
+          <div class="stepicon"><i data-lucide="qr-code" style="color:#3B82F6"></i></div>
+          <div class="stepn">01</div>
+          <h3>QR-Code aushängen</h3>
+          <p>Fertiges Plakat für den Pausenraum. Mitarbeiter scannen den Code mit dem Smartphone.</p>
+        </div>
+        <div class="stepcard">
+          <div class="stepicon"><i data-lucide="eye-off" style="color:#3B82F6"></i></div>
+          <div class="stepn">02</div>
+          <h3>Anonyme Meldung</h3>
+          <p>Ohne App, ohne Login: Der Hinweisgeber meldet den Missstand vollständig anonym.</p>
+        </div>
+        <div class="stepcard">
+          <div class="stepicon"><i data-lucide="message-square" style="color:#3B82F6"></i></div>
+          <div class="stepn">03</div>
+          <h3>Rechtssicherer Chat</h3>
+          <p>Sie klären den Fall über einen verschlüsselten, anonymen Echtzeit-Chat — revisionssicher.</p>
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-light.svg" alt="LexWhistle"><span class="pageno">04 / 12</span></div>
+  </section>
+
+  <!-- 5 · QR-Plakat im Pausenraum -->
+  <section class="s dark" data-label="QR-Plakat">
+    <div class="spot bl"></div>
+    <div class="content">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Schritt 01 · Im Pausenraum</span>
+          <h2 class="t" style="font-size:62px">Ein QR-Code.<br>Mehr braucht es nicht.</h2>
+          <ul class="bullets">
+            <li><i data-lucide="printer" style="color:#60A5FA"></i>Fertige Druckvorlage — mit Ihrem Logo (Whitelabel)</li>
+            <li><i data-lucide="scan-line" style="color:#60A5FA"></i>Scannen mit der Handy-Kamera — keine App</li>
+            <li><i data-lucide="eye-off" style="color:#10B981"></i>Anonyme Meldung in unter 30 Sekunden</li>
+          </ul>
+        </div>
+        <div style="display:flex;justify-content:center;align-items:center">
+          <div class="posterMini">
+            <div class="pspot"></div>
+            <div class="pcust"><div class="pmark">M</div><div class="pname">Muster GmbH</div></div>
+            <span class="ptag">Vertraulicher Meldekanal</span>
+            <h4>Etwas läuft<br>falsch?</h4>
+            <p class="psub">Sagen Sie es uns — anonym &amp; sicher.</p>
+            <div class="pqr">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=0&data=https%3A%2F%2Fmelden.musterfirma.de&color=0f172a&bgcolor=ffffff" alt="QR-Code">
+              <div><div class="pstep">In 30 Sekunden</div><h5>Scannen &amp;<br>melden</h5></div>
+            </div>
+            <div class="pfoot"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="plaw">§ HinSchG</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">05 / 12</span></div>
+  </section>
+
+  <!-- 5 · Mitarbeiter-Ansicht (mobile) -->
+  <section class="s dark" data-label="Mitarbeiter-Ansicht">
+    <div class="spot bl"></div>
+    <div class="content">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Mitarbeiter-Ansicht · Mobile</span>
+          <h2 class="t" style="font-size:64px">Melden in unter<br>einer Minute.</h2>
+          <ul class="bullets">
+            <li><i data-lucide="eye-off" style="color:#10B981"></i>100 % anonym — keine IP, kein Name, kein Gerät</li>
+            <li><i data-lucide="smartphone" style="color:#60A5FA"></i>Keine App, kein Login — einfach scannen &amp; tippen</li>
+            <li><i data-lucide="hash" style="color:#60A5FA"></i>Vertrauliche Fall-ID für anonyme Rückfragen</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <img class="back" src="../assets/mockups/phone-form.png" alt="Meldeformular">
+          <img src="../assets/mockups/phone-confirm.png" alt="Bestätigung mit Fall-ID">
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">06 / 12</span></div>
+  </section>
+
+  <!-- 7 · Anonymer Chat (mobile close-up) -->
+  <section class="s dark" data-label="Anonymer Chat">
+    <div class="spot c soft"></div>
+    <div class="content">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Anonymer Echtzeit-Chat</span>
+          <h2 class="t" style="font-size:62px">Rückfragen klären —<br>ohne Identität.</h2>
+          <p class="lead" style="margin-top:24px;font-size:27px">Geschäftsführer und Hinweisgeber sprechen direkt miteinander. Verschlüsselt, revisionssicher dokumentiert — und trotzdem vollständig anonym.</p>
+          <ul class="bullets">
+            <li><i data-lucide="lock" style="color:#10B981"></i>Ende-zu-Ende verschlüsselt</li>
+            <li><i data-lucide="hash" style="color:#60A5FA"></i>Zuordnung allein über die Fall-ID</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <img src="../assets/mockups/phone-chat.png" alt="Anonymer Chat">
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">07 / 12</span></div>
+  </section>
+
+  <!-- 6 · Chef-Dashboard (desktop) -->
+  <section class="s light" data-label="Chef-Dashboard">
+    <div class="content" style="padding-bottom:70px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between">
+        <div>
+          <span class="eyebrow">Geschäftsführer · Desktop</span>
+          <h2 class="t" style="font-size:56px;margin-top:16px">Jeden Fall im Blick. Anonym geklärt.</h2>
+        </div>
+      </div>
+      <div style="margin-top:38px;display:flex;justify-content:center">
+        <div class="browser" style="max-width:1200px">
+          <div class="bar"><i></i><i></i><i></i><span class="url">app.lexwhistle.de/dashboard</span></div>
+          <img src="../assets/mockups/dashboard.png" alt="LexWhistle Dashboard">
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-light.svg" alt="LexWhistle"><span class="pageno">08 / 12</span></div>
+  </section>
+
+  <!-- 7 · Warum LexWhistle -->
+  <section class="s light" data-label="Warum LexWhistle">
+    <div class="content">
+      <span class="eyebrow">Warum LexWhistle</span>
+      <h2 class="t">Vertrauen ist die Funktion.</h2>
+      <div class="featgrid">
+        <div class="feat"><div class="fi"><i data-lucide="eye-off"></i></div><h4>Vollständig anonym</h4><p>Keine IP-Adressen, keine Namen. Anonymität ist technisch garantiert.</p></div>
+        <div class="feat"><div class="fi"><i data-lucide="shield-check"></i></div><h4>DSGVO &amp; Server in DE</h4><p>Datenschutzkonform, gehostet ausschließlich in deutschen Rechenzentren.</p></div>
+        <div class="feat"><div class="fi"><i data-lucide="building-2"></i></div><h4>Whitelabeling</h4><p>Ihr Logo, Ihre Domain. Der Meldekanal wirkt wie Ihr eigenes System.</p></div>
+        <div class="feat"><div class="fi"><i data-lucide="zap"></i></div><h4>In 5 Minuten startklar</h4><p>Kein IT-Projekt. Account anlegen, Plakat drucken, fertig.</p></div>
+        <div class="feat"><div class="fi"><i data-lucide="file-text"></i></div><h4>Revisionssicher</h4><p>Jeder Fall lückenlos dokumentiert — prüfungssicher für Behörden.</p></div>
+        <div class="feat"><div class="fi"><i data-lucide="message-square"></i></div><h4>Anonymer Echtzeit-Chat</h4><p>Klären Sie Rückfragen direkt — ohne die Identität je zu kennen.</p></div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-light.svg" alt="LexWhistle"><span class="pageno">09 / 12</span></div>
+  </section>
+
+  <!-- 8 · Preise -->
+  <section class="s light" data-label="Preise">
+    <div class="content">
+      <span class="eyebrow">Transparente Preise. Keine versteckten Kosten.</span>
+      <h2 class="t">Ein Preis. Volle Rechtssicherheit.</h2>
+      <div class="pricerow">
+        <div class="plan">
+          <div class="pn">Start</div>
+          <div class="pp">99 € <span class="pper">/ Monat</span></div>
+          <p class="pd">Für Unternehmen bis 100 Mitarbeiter.</p>
+          <ul>
+            <li><i data-lucide="check"></i>1 Meldekanal</li>
+            <li><i data-lucide="check"></i>Anonymer Echtzeit-Chat</li>
+            <li><i data-lucide="check"></i>QR-Plakat (Druckvorlage)</li>
+            <li><i data-lucide="check"></i>Server in Deutschland</li>
+          </ul>
+        </div>
+        <div class="plan feat">
+          <span class="popbadge">Beliebt</span>
+          <div class="pn">Business</div>
+          <div class="pp">199 € <span class="pper">/ Monat</span></div>
+          <p class="pd">Der Standard für den Mittelstand.</p>
+          <ul>
+            <li><i data-lucide="check"></i>Bis 3 Meldekanäle</li>
+            <li><i data-lucide="check"></i>Mehrere Fallbearbeiter</li>
+            <li><i data-lucide="check"></i>Whitelabeling (Ihr Logo)</li>
+            <li><i data-lucide="check"></i>Revisionssichere Doku</li>
+            <li><i data-lucide="check"></i>Statistiken &amp; Export</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="pn">Enterprise</div>
+          <div class="pp">299 € <span class="pper">/ Monat</span></div>
+          <p class="pd">Für Konzerne &amp; mehrere Standorte.</p>
+          <ul>
+            <li><i data-lucide="check"></i>Unbegrenzte Meldekanäle</li>
+            <li><i data-lucide="check"></i>SSO &amp; Rollen</li>
+            <li><i data-lucide="check"></i>Eigene Domain</li>
+            <li><i data-lucide="check"></i>Persönlicher Ansprechpartner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-light.svg" alt="LexWhistle"><span class="pageno">10 / 12</span></div>
+  </section>
+
+  <!-- 11 · Landingpage / Verkaufsseite -->
+  <section class="s dark" data-label="Landingpage">
+    <div class="spot tr"></div>
+    <div class="content" style="padding:96px 130px">
+      <span class="eyebrow">Die Verkaufsseite</span>
+      <h2 class="t" style="font-size:56px;margin-top:14px">Ein Auftritt wie ein High-End-Tech-Produkt.</h2>
+      <div style="margin-top:40px;display:flex;justify-content:center">
+        <div style="width:100%;max-width:1040px;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)">
+          <div style="display:flex;align-items:center;gap:10px;padding:16px 22px;background:#F1F5F9;border-bottom:1px solid #E2E8F0">
+            <span style="width:14px;height:14px;border-radius:50%;background:#CBD5E1"></span>
+            <span style="width:14px;height:14px;border-radius:50%;background:#CBD5E1"></span>
+            <span style="width:14px;height:14px;border-radius:50%;background:#CBD5E1"></span>
+            <span style="margin-left:18px;font-family:var(--font-mono);font-size:18px;color:#64748B">lexwhistle.de</span>
+          </div>
+          <img src="../assets/mockups/landing-hero.png" alt="LexWhistle Landingpage" style="display:block;width:100%">
+        </div>
+      </div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">11 / 12</span></div>
+  </section>
+
+  <!-- 9 · CTA -->
+  <section class="s dark" data-label="Kontakt">
+    <div class="spot tr"></div>
+    <div class="content">
+      <div class="spacer"></div>
+      <span class="eyebrow"><span class="pip"></span>Live-Demo</span>
+      <h1 class="t" style="font-size:88px">Jetzt rechtssicher<br>werden.</h1>
+      <p class="lead">In 15 Minuten zeigen wir Ihnen, wie Sie Ihr Unternehmen absichern. Unverbindlich und kostenlos.</p>
+      <div class="contactline">
+        <span><i data-lucide="mail"></i>kontakt@lexwhistle.de</span>
+        <span><i data-lucide="phone"></i>+49 30 1234567</span>
+        <span><i data-lucide="globe"></i>lexwhistle.de</span>
+      </div>
+      <div class="spacer"></div>
+    </div>
+    <div class="chrome"><img src="../assets/logo-wordmark-dark.svg" alt="LexWhistle"><span class="pageno">12 / 12</span></div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  function drawIcons(){ if(window.lucide) lucide.createIcons({ attrs:{ "stroke-width":1.9 } }); }
+  drawIcons();
+  document.querySelector('deck-stage').addEventListener('slidechange', drawIcons);
+  setTimeout(drawIcons, 300);
+</script>
+</body>
+</html>

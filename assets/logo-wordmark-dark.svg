@@ -1,0 +1,9 @@
+<svg width="296" height="64" viewBox="0 0 296 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LexWhistle">
+  <rect width="64" height="64" rx="14" fill="#1E293B"></rect>
+  <path d="M21 16 H43 A4 4 0 0 1 47 20 V30 C47 39.2 40.5 45.8 32 50 C23.5 45.8 17 39.2 17 30 V20 A4 4 0 0 1 21 16 Z" fill="#3B82F6"></path>
+  <circle cx="32" cy="28" r="4" fill="#1E293B"></circle>
+  <path d="M30 30 H34 L33 39 H31 Z" fill="#1E293B"></path>
+  <text x="84" y="41" font-family="Geist, &#39;SF Pro Display&#39;, system-ui, sans-serif" font-size="32" letter-spacing="-1">
+    <tspan fill="#FFFFFF" font-weight="700">Lex</tspan><tspan fill="#3B82F6" font-weight="600">Whistle</tspan>
+  </text>
+</svg>
